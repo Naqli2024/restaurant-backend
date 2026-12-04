@@ -5,10 +5,10 @@ import KitchenStation from "../models/KitchenStation.js";
 
 // ADMIN-only check
 const isAdmin = (req, res) => {
-  if (req.user?.roleCode !== "ADMIN") {
+  if (!["ADMIN", "BACKOFFICE"].includes(req.user?.roleCode)) {
     res.status(403).json({
       success: false,
-      message: "Only administrators can manage food menu items.",
+      message: "Only administrators and backoffice users can manage food menu items.",
     });
 
     return false;
